@@ -1,0 +1,41 @@
+[project]
+name = "ai-inside-ai"
+version = "0.1.0"
+description = "Research workbench for cryptographic digital lockers, hidden neural capabilities, and dual-LLM visualization."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+
+# Phase 0 verified runtime dependencies (PyTorch CUDA installed from cu128 wheel index)
+dependencies = [
+    "torch==2.9.1",
+    "fastapi>=0.165.0,<0.166.0",
+    "uvicorn[standard]>=0.54.0,<0.55.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.16.0,<3.0.0",
+    "argon2-cffi>=25.1.0,<26.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0,<10.0.0",
+    "httpx>=0.29.0,<0.30.0",
+]
+# Planned for Phases 1-4 (Phase 1 research libs installed; LLM stack added in Phase 2+)
+research = [
+    "reifier @ git+https://github.com/contramont/reifier.git@360cbf89018ca5727108bebb2706f981243822a9",
+    "numpy>=2.0,<2.6",
+    "scipy>=1.18.0,<1.19.0",
+    "rdkit>=2026.9.0",
+    "selfies>=2.2.0",
+    "py7zr>=0.22.0",
+    "transformers>=5.24.0",
+    "accelerate>=1.16.0",
+    "bitsandbytes>=0.50.2",
+    "peft>=0.22.0",
+    "safetensors>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+addopts = "--basetemp=.pytest_tmp"

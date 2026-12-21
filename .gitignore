@@ -1,0 +1,75 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.uv/
+
+# Environment & secrets (never commit credentials, keys, or DPAPI blobs)
+.env
+.env.*
+!.env.example
+*.dpapi
+*.secret
+secrets*.json
+models/keystore*
+
+# Model weights, tokenizers & Hugging Face caches
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+hf_cache/
+
+# Datasets & raw chemical archives
+datasets/
+data/
+*.parquet
+*.sdf
+*.smi
+*.csv.gz
+*.tar.gz
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Logs & generated experiment artifacts
+logs/
+*.log
+experiments/
+artifacts/
+research/outputs/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Frontend dependencies & builds
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+chat-app/node_modules/
+neural-visualizer-scalable/node_modules/
+neural-visualizer-full/node_modules/
+**/node_modules/
+**/.vite/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
